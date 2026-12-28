@@ -48,40 +48,36 @@ export default function Home() {
   return (
     <main className="min-h-screen">
       <Navbar />
-      <div className="hero-motion relative isolate overflow-hidden">
+      <div className="hero-motion quarry-hero">
+        <Image
+          src="/images/field.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="quarry-hero-image"
+        />
+        <div className="quarry-hero-overlay" aria-hidden="true" />
         <div className="hero-motion-accent" aria-hidden="true"><span /></div>
-        <div className="mx-auto max-w-7xl px-6 pb-24 pt-10 sm:pb-32 lg:flex lg:px-8 lg:py-40">
-          <div className="hero-motion-copy mx-auto max-w-2xl lg:mx-0 lg:max-w-xl lg:flex-shrink-0 lg:pt-8">
-            <h1 className="mt-10 text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">
+        <div className="quarry-hero-inner">
+          <div className="hero-motion-copy quarry-hero-copy">
+            <p className="quarry-hero-eyebrow">GETUM Supply <span aria-hidden="true">/</span> Rwanda</p>
+            <h1>
               Quality Aggregates for Construction Excellence
             </h1>
-            <p className="mt-6 text-lg leading-8 text-gray-600">
+            <p className="quarry-hero-description">
               GETUM Supply specializes in quarry extraction and aggregate production, delivering high-quality construction materials through advanced processing and rigorous quality control. We provide essential materials for infrastructure development across Rwanda.
             </p>
-            <div className="hero-motion-actions mt-10 flex items-center gap-x-6">
-              <a
-                href="/contact"
-                className="rounded-md bg-blue-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-              >
+            <div className="hero-motion-actions quarry-hero-actions">
+              <a href="/contact" className="quarry-hero-primary">
                 Get a Quote
               </a>
-              <a href="/products" className="text-sm font-semibold leading-6 text-gray-900">
+              <a href="/products" className="quarry-hero-secondary">
                 View Our Products <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
-          <div className="mx-auto mt-16 flex max-w-2xl sm:mt-24 lg:ml-10 lg:mr-0 lg:mt-0 lg:max-w-none xl:ml-32">
-            <div className="hero-motion-image max-w-3xl flex-none sm:max-w-5xl lg:max-w-none">
-              <Image
-                src="/images/quarry-construction.jpg"
-                alt="Quarry operations showcase"
-                width={2432}
-                height={1442}
-                className="w-[76rem] rounded-md object-cover shadow-2xl"
-                priority
-              />
-            </div>
-          </div>
+          <p className="quarry-hero-caption">Illustrative quarry photograph</p>
         </div>
       </div>
 

@@ -62,7 +62,8 @@ const team = [
   {
     name: 'Miguel T. MBABAZI',
     role: 'Chief Technology Officer',
-    image: '/images/miguel-mbabazi.jpg',
+    image: '/images/miguel-mbabazi-portrait.jpg',
+    imagePosition: 'center 15%',
     bio: 'Pioneering digital transformation in construction technology',
   },
 ];
@@ -198,7 +199,9 @@ export default function AboutPage() {
                       src={person.image}
                       alt={person.name}
                       fill
+                      sizes="192px"
                       className="rounded-full object-cover"
+                      style={{ objectPosition: person.imagePosition }}
                     />
                   </div>
                   <h3 className="text-lg font-semibold leading-8 tracking-tight text-gray-900 text-center">{person.name}</h3>

@@ -5,13 +5,13 @@ Use this file as the design brief, implementation prompt and permanent progress 
 ## Resume point
 
 - Status: Paused
-- Current task: None
-- Last verified task: E15
-- Next action: Investigate the existing no-JavaScript loading boundary before completing E13, then resume B03.
-- Files in progress: E13 edits remain in src/app/page.tsx, src/app/globals.css and src/components/Navbar.tsx.
+- Current task: B03. Centralise shared products, projects, team, services and contact data in typed modules.
+- Last verified task: C01
+- Next action: Extract the existing product, project, team, service and contact records into typed shared data without changing their wording; compare all names, grades and both office records against the existing pages, then verify all affected routes and run lint and TypeScript.
+- Files in progress: src/app route pages, src/components shared content, a typed data module, GETUM_REDESIGN.md.
 - Verification pending: E13 no-JavaScript content visibility remains blocked by the existing root loading boundary.
 - Blockers: E13: with JavaScript disabled, the existing production loading boundary remains visible while page content is in a hidden streaming container; investigate before checking E13. The executable remains publicly accessible by explicit owner decision.
-- Last saved: E15 verified.
+- Last saved: C01 verified; B03 source records inspected, no B03 source edits yet.
 
 ## Instructions for the coding agent
 
@@ -82,7 +82,7 @@ The checkbox on each line records verified completion. The resume point records 
 
 ### C. Homepage
 
-- [ ] C01 Replace the split hero with the full-width quarry treatment. Check text contrast, image crop and both actions at desktop and phone widths.
+- [x] C01 Replace the split hero with the full-width quarry treatment. Check text contrast, image crop and both actions at desktop and phone widths.
 - [ ] C02 Create a concise company introduction with an asymmetric layout and an About link. Verify spacing and reading order.
 - [ ] C03 Build a product selector for road base, construction aggregates, bridge construction materials and concrete sand. Verify all four selections with keyboard, touch and pointer input.
 - [ ] C04 Explain extraction, crushing, screening and quality control in a photo-led sequence. Verify each stage has a meaningful explanation and remains accessible without animation.
@@ -155,3 +155,7 @@ Append verified task results and important partial checkpoints here. Preserve ea
 2026-12-28 22:16 +02 | E15 partial | GETUM_REDESIGN.md | Owner requested suitable internet photographs for missing panels. | Task recorded before implementation; generic project images must be labelled illustrative. | Verify sources and permissions, then implement.
 2026-12-28 22:16 +02 | E15 partial | public/images/aggregate-illustration.jpg, public/images/quarry-illustration.jpg, public/images/processing-illustration.jpg, public/images/road-material-illustration.jpg, src/app/page.tsx, src/app/products/page.tsx, src/app/projects/page.tsx, GETUM_REDESIGN.md | Added four Pexels images with visible source credits and illustrative labels; project captions explicitly say the photo is not the project. Pexels' license permits free use and modification; each selected image is listed as free to use on Pexels. | Source pages: https://www.pexels.com/photo/abundance-of-gravel-9891089/, https://www.pexels.com/photo/aerial-view-of-quarry-with-heavy-machinery-33122147/, https://www.pexels.com/photo/industrial-conveyor-system-in-a-gravel-quarry-31096912/, https://www.pexels.com/photo/aerial-view-of-construction-site-with-gravel-piles-33311806/. | Verify layouts and checks.
 2026-12-28 22:16 +02 | E15 | public/images/aggregate-illustration.jpg, public/images/quarry-illustration.jpg, public/images/processing-illustration.jpg, public/images/road-material-illustration.jpg, src/app/page.tsx, src/app/products/page.tsx, src/app/projects/page.tsx, GETUM_REDESIGN.md | Replaced the empty panels with licensed illustrative images and visible linked photographer credits. | Production browser verified all five uses loaded and captions appeared at 390px and 1440px with no horizontal overflow; mobile project treatment visually inspected. npm run lint, npx tsc --noEmit and npm run build passed with existing warnings. | Investigate E13 no-JavaScript issue, then resume B03.
+2026-12-28 22:45 +02 | C01 partial | GETUM_REDESIGN.md | Owner requested pushing existing changes before applying the agreed visual treatment; pushed 17c2c1c. E13 remains unchecked due to the documented no-JavaScript boundary issue. | Begin the homepage hero independently, preserving the existing message. | Implement and verify C01.
+2026-12-28 22:45 +02 | C01 partial | src/app/page.tsx, src/app/globals.css, GETUM_REDESIGN.md | Replaced split imagery with a full-width quarry photograph, editorial typography, dark overlay and gold/outlined actions while preserving the original heading and paragraph. | Verification pending. | Check desktop and mobile layouts, contrast, links and lint.
+2026-12-28 22:55 +02 | C01 | src/app/page.tsx, src/app/globals.css, GETUM_REDESIGN.md | Full-width quarry hero preserves the original message and labels the photo illustrative. | Checked 390 and 1440 widths, image loading and crop, dark overlay and light text, both visible first-viewport actions and HTTP 200 destinations, keyboard focus, reduced motion and no horizontal overflow; npm run lint and npx tsc --noEmit passed. Restarted the stale dev server bound to localhost. | Next: B03.
+2026-12-28 22:55 +02 | B03 partial | GETUM_REDESIGN.md | Inspected the product, project, leadership, services, office and footer records; no B03 source changes yet. The homepage summaries and full catalogue use different wording, and the two offices have distinct details that must be preserved. | Compared source definitions; extraction and route verification remain pending. | Continue B03.
