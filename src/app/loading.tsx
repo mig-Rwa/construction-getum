@@ -1,7 +1,18 @@
+import Image from 'next/image';
+
 export default function Loading() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-b-2 border-blue-600"></div>
+    <div className="loading-screen" role="status" aria-live="polite">
+      <div className="loading-logo">
+        <Image
+          src="/images/logo-getum.png"
+          alt=""
+          width={798}
+          height={510}
+          priority
+        />
+      </div>
+      <span className="loading-label">Loading GETUM Supply</span>
     </div>
   );
-} 
+}

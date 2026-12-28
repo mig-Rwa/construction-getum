@@ -5,13 +5,13 @@ Use this file as the design brief, implementation prompt and permanent progress 
 ## Resume point
 
 - Status: Paused
-- Current task: B03. Centralise existing business data in typed modules.
-- Last verified task: A06
-- Next action: Continue B03: compare product, project, team, service and office records; extract typed shared data and update their consumers without changing claims.
-- Files in progress: src/app pages, src/components/Footer.tsx, shared data module, GETUM_REDESIGN.md.
-- Verification pending: B03 data comparison, TypeScript, lint and routes.
-- Blockers: The executable remains publicly accessible by explicit owner decision; the owner confirmed rights to non-watermarked photos.
-- Last saved: A06 verified; B03 remains incomplete.
+- Current task: None
+- Last verified task: E15
+- Next action: Investigate the existing no-JavaScript loading boundary before completing E13, then resume B03.
+- Files in progress: E13 edits remain in src/app/page.tsx, src/app/globals.css and src/components/Navbar.tsx.
+- Verification pending: E13 no-JavaScript content visibility remains blocked by the existing root loading boundary.
+- Blockers: E13: with JavaScript disabled, the existing production loading boundary remains visible while page content is in a hidden streaming container; investigate before checking E13. The executable remains publicly accessible by explicit owner decision.
+- Last saved: E15 verified.
 
 ## Instructions for the coding agent
 
@@ -114,6 +114,9 @@ The checkbox on each line records verified completion. The resume point records 
 - [ ] E10 Capture final mobile and desktop screenshots for all six routes. Compare against baselines, refine weak layouts, then rerun checks affected by the changes.
 - [ ] E11 Review the final diff, unresolved owner decisions and launch blockers. Document how to run the site, changed files, tests and any remaining integration work. Update the resume point and save the final handoff.
 - [ ] E12 Refine the visual direction with sophisticated futuristic industrial details, restrained sliding and floating elements, logo-aligned colour and polished clear copy. Verify that motion supports the content, responsive layouts remain usable and reduced-motion preferences are respected.
+- [ ] E13 Polish existing homepage and navigation with restrained entrance, floating and interaction motion; verify desktop and phone layouts, keyboard access, reduced motion and content visibility without JavaScript.
+- [x] E14 Replace the site loading spinner with the GETUM logo in a slow bouncing motion; verify its accessible status, reduced-motion alternative and rendering.
+- [x] E15 Replace empty aggregate and project image panels with appropriate, rights-verified photos; provide source credits and clearly identify illustrative project imagery. Verify images and layouts on desktop and mobile.
 
 ## Blockers and owner decisions
 
@@ -121,6 +124,7 @@ Record task ID, evidence, required decision and which independent tasks can cont
 
 - A02 owner decision: `public/images/pw-free-online.exe` remains publicly deployable. The owner explicitly chose to keep it and deploy despite this risk. It has not been executed. The decision does not establish that the executable is safe.
 - A02 image ownership/licensing: The owner confirmed rights to non-watermarked photos and approved removing watermarked `hero-bg.jpg` and `aggregate.jpg`. Do not present generic imagery as verified GETUM projects.
+- E13 no-JavaScript verification: Production rendering leaves the existing root loading fallback visible and the streamed page inside a hidden container when scripts are disabled. Motion CSS itself does not hide content; E13 remains unchecked until the existing boundary behavior is resolved and retested.
 ## Work log
 
 Append verified task results and important partial checkpoints here. Preserve earlier entries.
@@ -142,3 +146,12 @@ Append verified task results and important partial checkpoints here. Preserve ea
 2026-12-28 17:51 +02 | A06 partial | package.json, package-lock.json, GETUM_REDESIGN.md | Updated Next.js and eslint-config-next to 15.5.31 and ran npm install. | Install completed; npm reports 15 remaining dependency vulnerabilities (2 low, 4 moderate, 8 high, 1 critical), which require separate review. | Run local checks.
 2026-12-28 17:51 +02 | A06 partial | GETUM_REDESIGN.md | Installed Next.js and eslint-config-next 15.5.31. | npm run lint, npx tsc --noEmit and npm run build passed; existing viewport warnings remain, alongside local multiple-lockfile and next lint deprecation warnings. | Commit and push, then inspect deployment.
 2026-12-28 17:51 +02 | A06 | package.json, package-lock.json, GETUM_REDESIGN.md | Updated Next.js and eslint-config-next to 15.5.31 and pushed commit 9b81d48. | npm run lint, npx tsc --noEmit and npm run build passed; Vercel reported deployment success for 9b81d48. npm still reported 15 dependency vulnerabilities requiring separate review. | Resume B03.
+2026-12-28 22:16 +02 | E13 partial | GETUM_REDESIGN.md | Owner requested more motion; prioritised a focused polish on existing UI while leaving the broader E02 and E12 refinement checks open for the eventual redesigned pages. | Worktree clean; B03 has no source edits. | Add and verify motion, then resume B03.
+2026-12-28 22:16 +02 | E13 partial | src/app/globals.css, src/app/page.tsx, src/components/Navbar.tsx, GETUM_REDESIGN.md | Added homepage entrance motion, a decorative floating accent, card and navigation interactions and a mobile-menu entrance. Motion is opt-in under no-preference; content does not start hidden. | Verification pending. | Run browser and code checks.
+2026-12-28 22:16 +02 | E13 partial | GETUM_REDESIGN.md | Browser verified motion and hover at 1440px, mobile menu and keyboard focus at 390px, and reduced-motion disabling animation. Lint, TypeScript and build passed. With JavaScript disabled, the pre-existing root loading boundary remains visible and the streamed page container hidden; do not mark E13 complete. | Production browser test observed hidden ancestor despite individual content opacity 1. | E14 requested by owner; return to E13 after.
+2026-12-28 22:16 +02 | E14 partial | GETUM_REDESIGN.md | Owner requested the GETUM logo in a slow bouncing loading state. | Task recorded before implementation. | Update loading component and test.
+2026-12-28 22:16 +02 | E14 partial | src/app/loading.tsx, src/app/globals.css, GETUM_REDESIGN.md | Replaced the spinner with the original logo, accessible loading status and a slow bounce that is disabled for reduced motion. | Verification pending. | Run browser and code checks.
+2026-12-28 22:16 +02 | E14 | src/app/loading.tsx, src/app/globals.css, GETUM_REDESIGN.md | Replaced the spinner with the GETUM logo and accessible loading status; added a 2.6-second bounce with a static reduced-motion alternative. | Production fallback visually inspected on mobile; image loaded, status text present, animation and reduced-motion behavior confirmed. npm run lint, npx tsc --noEmit and npm run build passed with existing warnings. | Next: source owner-requested replacement images.
+2026-12-28 22:16 +02 | E15 partial | GETUM_REDESIGN.md | Owner requested suitable internet photographs for missing panels. | Task recorded before implementation; generic project images must be labelled illustrative. | Verify sources and permissions, then implement.
+2026-12-28 22:16 +02 | E15 partial | public/images/aggregate-illustration.jpg, public/images/quarry-illustration.jpg, public/images/processing-illustration.jpg, public/images/road-material-illustration.jpg, src/app/page.tsx, src/app/products/page.tsx, src/app/projects/page.tsx, GETUM_REDESIGN.md | Added four Pexels images with visible source credits and illustrative labels; project captions explicitly say the photo is not the project. Pexels' license permits free use and modification; each selected image is listed as free to use on Pexels. | Source pages: https://www.pexels.com/photo/abundance-of-gravel-9891089/, https://www.pexels.com/photo/aerial-view-of-quarry-with-heavy-machinery-33122147/, https://www.pexels.com/photo/industrial-conveyor-system-in-a-gravel-quarry-31096912/, https://www.pexels.com/photo/aerial-view-of-construction-site-with-gravel-piles-33311806/. | Verify layouts and checks.
+2026-12-28 22:16 +02 | E15 | public/images/aggregate-illustration.jpg, public/images/quarry-illustration.jpg, public/images/processing-illustration.jpg, public/images/road-material-illustration.jpg, src/app/page.tsx, src/app/products/page.tsx, src/app/projects/page.tsx, GETUM_REDESIGN.md | Replaced the empty panels with licensed illustrative images and visible linked photographer credits. | Production browser verified all five uses loaded and captions appeared at 390px and 1440px with no horizontal overflow; mobile project treatment visually inspected. npm run lint, npx tsc --noEmit and npm run build passed with existing warnings. | Investigate E13 no-JavaScript issue, then resume B03.

@@ -25,7 +25,9 @@ const products = [
   {
     name: 'Construction Aggregates',
     description: 'Premium graded aggregates available in sizes 8/16 mm and 16/25 mm, perfect for building construction needs.',
-    image: null,
+    image: '/images/aggregate-illustration.jpg',
+    imageAlt: 'Illustrative photograph of gravel',
+    imageCredit: { name: 'Magda Ehlers', href: 'https://www.pexels.com/photo/abundance-of-gravel-9891089/' },
     details: {
       applications: [
         'Concrete mixing',
@@ -105,18 +107,18 @@ export default function ProductsPage() {
             <div key={product.name} className={`flex flex-col ${index !== 0 ? 'mt-32' : ''}`}>
               <div className="grid grid-cols-1 gap-x-8 gap-y-16 lg:grid-cols-2">
                 <div className="lg:order-2">
-                  {product.image ? (
-                    <Image
-                      src={product.image}
-                      alt={product.name}
-                      width={800}
-                      height={600}
-                      className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
-                    />
-                  ) : (
-                    <div aria-hidden="true" className="flex aspect-[16/9] items-end rounded-2xl bg-[#28323c] p-8 text-3xl font-semibold text-white sm:aspect-[2/1] lg:aspect-[3/2]">
-                      8/16 &middot; 16/25 mm
-                    </div>
+                  <Image
+                    src={product.image}
+                    alt={product.imageAlt ?? product.name}
+                    width={800}
+                    height={600}
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
+                  />
+                  {product.imageCredit && (
+                    <p className="mt-2 text-xs leading-5 text-gray-600">
+                      Illustrative photo: <a className="underline" href={product.imageCredit.href}>{product.imageCredit.name} / Pexels</a>
+                    </p>
                   )}
                 </div>
                 <div className="lg:order-1">
