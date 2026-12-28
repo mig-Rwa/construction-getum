@@ -32,7 +32,7 @@ const products = [
     name: 'Construction Aggregates',
     description: 'Graded aggregates (8/16 mm and 16/25 mm) for concrete mixing',
     category: 'Building Materials',
-    image: '/images/aggregate.jpg',
+    image: null,
   },
   {
     name: 'Concrete Sand',
@@ -131,14 +131,19 @@ export default function Home() {
             {products.map((product) => (
               <article key={product.name} className="flex flex-col items-start">
                 <div className="relative w-full">
-                  <Image
-                    key={`product-image-${product.name}`}
-                    src={product.image}
-                    alt={product.name}
-                    width={800}
-                    height={600}
-                    className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
-                  />
+                  {product.image ? (
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      width={800}
+                      height={600}
+                      className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
+                    />
+                  ) : (
+                    <div aria-hidden="true" className="flex aspect-[16/9] items-end rounded-2xl bg-[#28323c] p-8 text-3xl font-semibold text-white sm:aspect-[2/1] lg:aspect-[3/2]">
+                      8/16 &middot; 16/25 mm
+                    </div>
+                  )}
                   <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
                 </div>
                 <div className="max-w-xl">

@@ -25,7 +25,7 @@ const products = [
   {
     name: 'Construction Aggregates',
     description: 'Premium graded aggregates available in sizes 8/16 mm and 16/25 mm, perfect for building construction needs.',
-    image: '/images/aggregate.jpg',
+    image: null,
     details: {
       applications: [
         'Concrete mixing',
@@ -105,13 +105,19 @@ export default function ProductsPage() {
             <div key={product.name} className={`flex flex-col ${index !== 0 ? 'mt-32' : ''}`}>
               <div className="grid grid-cols-1 gap-x-8 gap-y-16 lg:grid-cols-2">
                 <div className="lg:order-2">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    width={800}
-                    height={600}
-                    className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
-                  />
+                  {product.image ? (
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      width={800}
+                      height={600}
+                      className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
+                    />
+                  ) : (
+                    <div aria-hidden="true" className="flex aspect-[16/9] items-end rounded-2xl bg-[#28323c] p-8 text-3xl font-semibold text-white sm:aspect-[2/1] lg:aspect-[3/2]">
+                      8/16 &middot; 16/25 mm
+                    </div>
+                  )}
                 </div>
                 <div className="lg:order-1">
                   <h3 className="text-3xl font-bold tracking-tight text-gray-900">{product.name}</h3>

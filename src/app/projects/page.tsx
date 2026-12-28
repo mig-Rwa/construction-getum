@@ -1,13 +1,11 @@
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
-import Image from 'next/image';
 
 const projects = [
   {
     name: 'Nyagatare Quarry Development',
     description: 'State-of-the-art quarry operation featuring advanced extraction techniques and environmental protection measures. This project demonstrates our commitment to sustainable resource management.',
     category: 'Quarry Operations',
-    image: '/images/hero-bg.jpg',
     details: [
       'Modern extraction equipment',
       'Environmental monitoring systems',
@@ -19,7 +17,6 @@ const projects = [
     name: 'Aggregate Processing Plant',
     description: 'Advanced crushing and screening facility capable of producing multiple aggregate grades. Features automated quality control and efficient material handling systems.',
     category: 'Processing Facility',
-    image: '/images/hero-bg.jpg',
     details: [
       'Multi-stage crushing system',
       'Automated screening',
@@ -31,7 +28,6 @@ const projects = [
     name: 'Road Base Supply Project',
     description: 'Large-scale production and supply of high-quality road base materials for major infrastructure projects, showcasing our capability to meet demanding specifications.',
     category: 'Material Supply',
-    image: '/images/hero-bg.jpg',
     details: [
       'Strict quality control',
       'High-volume production',
@@ -55,17 +51,10 @@ export default function ProjectsPage() {
           </div>
           <div className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
             <div className="grid grid-cols-1 gap-x-8 gap-y-16 lg:grid-cols-3">
-              {projects.map((project) => (
+              {projects.map((project, index) => (
                 <article key={project.name} className="flex flex-col items-start">
-                  <div className="relative w-full">
-                    <Image
-                      src={project.image}
-                      alt={project.name}
-                      width={800}
-                      height={600}
-                      className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
-                    />
-                    <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
+                  <div aria-hidden="true" className="flex aspect-[16/9] w-full items-end rounded-2xl bg-[#28323c] p-8 text-5xl font-semibold text-white sm:aspect-[2/1] lg:aspect-[3/2]">
+                    {String(index + 1).padStart(2, '0')}
                   </div>
                   <div className="max-w-xl">
                     <div className="mt-8 flex items-center gap-x-4 text-xs">
