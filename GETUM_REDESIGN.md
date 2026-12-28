@@ -4,14 +4,14 @@ Use this file as the design brief, implementation prompt and permanent progress 
 
 ## Resume point
 
-- Status: Paused
-- Current task: B03. Centralise existing business data in typed modules.
+- Status: In progress
+- Current task: A06. Update Next.js 15 to resolve the Vercel security block.
 - Last verified task: A05
-- Next action: Continue B03: compare product, project, team, service and office records; extract typed shared data and update their consumers without changing claims.
-- Files in progress: src/app pages, src/components/Footer.tsx, shared data module, GETUM_REDESIGN.md.
-- Verification pending: B03 data comparison, TypeScript, lint and routes.
+- Next action: Commit and push the verified dependency update, then inspect the resulting Vercel deployment.
+- Files in progress: package.json, package-lock.json, GETUM_REDESIGN.md.
+- Verification pending: Vercel deployment; B03 remains incomplete.
 - Blockers: The executable remains publicly accessible by explicit owner decision; the owner confirmed rights to non-watermarked photos.
-- Last saved: A05 verified; B03 remains incomplete.
+- Last saved: A06 local checks passed; Vercel verification pending.
 
 ## Instructions for the coding agent
 
@@ -67,6 +67,7 @@ The checkbox on each line records verified completion. The resume point records 
 - [x] A03 Start the existing site using its documented scripts after reviewing them. Record baseline build and lint results separately from later changes.
 - [x] A04 Capture desktop and mobile baselines for all six routes. Record broken links, layout problems, duplicate images, contact behaviour and inconsistent service claims.
 - [x] A05 Remove the two owner-identified watermarked assets and references; verify affected pages, lint and build before the requested push. Record the owner's decision on the public executable and other photographs.
+- [ ] A06 Update the owner-approved Next.js 15 dependencies to a patched release and verify lint, TypeScript, production build and the Vercel deployment.
 
 ### B. Identity and shared layout
 
@@ -137,3 +138,6 @@ Append verified task results and important partial checkpoints here. Preserve ea
 2026-12-28 17:04 +02 | A05 partial | GETUM_REDESIGN.md | Owner requested a commit and push, explicitly chose to keep the publicly accessible executable and deploy, confirmed rights to non-watermarked photos, and approved removing both watermarked images. B03 remains incomplete. | Decisions recorded before edits. | Remove watermarked files and references, verify, then resume B03 after push.
 2026-12-28 17:04 +02 | A05 partial | src/app/page.tsx, src/app/products/page.tsx, src/app/projects/page.tsx, public/images/aggregate.jpg, public/images/hero-bg.jpg, GETUM_REDESIGN.md | Removed the two owner-approved assets and replaced their uses with typography-led panels, without attributing another image to a project. | Checks pending. | Run lint, build and route verification.
 2026-12-28 17:04 +02 | A05 | src/app/page.tsx, src/app/products/page.tsx, src/app/projects/page.tsx, public/images/aggregate.jpg, public/images/hero-bg.jpg, GETUM_REDESIGN.md | Removed approved watermarked assets and references; retained executable by explicit owner decision and recorded confirmation for remaining photos. | npm run lint, npx tsc --noEmit and npm run build passed; build retains baseline viewport warnings. Production server returned HTTP 200 on /, /products and /projects and 404 for both removed assets. Initial PowerShell web check used an unsupported flag; curl verification passed. | Next: requested push, then resume B03.
+2026-12-28 17:51 +02 | A06 partial | GETUM_REDESIGN.md | Vercel reported a dependency security block for Next.js 15.3.1 (CVE-2025-66478). Owner approved updating within Next.js 15, verifying and pushing. | Official advisory confirms the 15.3.1 release is affected. | Update dependencies, then run local checks and verify deployment.
+2026-12-28 17:51 +02 | A06 partial | package.json, package-lock.json, GETUM_REDESIGN.md | Updated Next.js and eslint-config-next to 15.5.31 and ran npm install. | Install completed; npm reports 15 remaining dependency vulnerabilities (2 low, 4 moderate, 8 high, 1 critical), which require separate review. | Run local checks.
+2026-12-28 17:51 +02 | A06 partial | GETUM_REDESIGN.md | Installed Next.js and eslint-config-next 15.5.31. | npm run lint, npx tsc --noEmit and npm run build passed; existing viewport warnings remain, alongside local multiple-lockfile and next lint deprecation warnings. | Commit and push, then inspect deployment.
