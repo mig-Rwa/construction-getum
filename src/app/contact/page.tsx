@@ -32,6 +32,15 @@ const officeLocations = [
   }
 ];
 
+const projectTypes = [
+  { value: 'residential', label: 'Residential Construction' },
+  { value: 'commercial', label: 'Commercial Project' },
+  { value: 'renovation', label: 'Renovation' },
+  { value: 'stoneCrushing', label: 'Stone Crushing Project' },
+  { value: 'aggregateSupply', label: 'Aggregate Supply' },
+  { value: 'other', label: 'Other' },
+];
+
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: '',
@@ -40,12 +49,45 @@ export default function ContactPage() {
     projectType: 'residential',
     message: '',
   });
+  const [prepared, setPrepared] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [copyStatus, setCopyStatus] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const projectLabel = projectTypes.find((type) => type.value === formData.projectType)?.label ?? formData.projectType;
+  const enquiry = [
+    `Name: ${formData.name.trim()}`,
+    `Email: ${formData.email.trim()}`,
+    ...(formData.phone.trim() ? [`Phone: ${formData.phone.trim()}`] : []),
+    `Project type: ${projectLabel}`,
+    '',
+    formData.message.trim(),
+  ].join('\n');
+  const draftHref = `mailto:${officeLocations[0].email}?subject=${encodeURIComponent('GETUM Supply enquiry')}&body=${encodeURIComponent(enquiry)}`;
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Here you would typically handle the form submission
-    console.log('Form submitted:', formData);
-    alert('Thank you for your message. We will get back to you soon!');
+    if (!formData.name.trim() || !formData.message.trim()) {
+      setFormError('Please enter a name and message that are not blank.');
+      const field = e.currentTarget.elements.namedItem(!formData.name.trim() ? 'name' : 'message');
+      if (field instanceof HTMLElement) field.focus();
+      return;
+    }
+    setFormError('');
+    setCopyStatus('');
+    setPrepared(true);
+  };
+
+  const handleCopy = async () => {
+    if (!navigator.clipboard) {
+      setCopyStatus('Copy is unavailable. Select and copy the enquiry text below.');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(enquiry);
+      setCopyStatus('Enquiry copied. It has not been sent.');
+    } catch {
+      setCopyStatus('Could not copy. Select and copy the enquiry text below.');
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -54,6 +96,9 @@ export default function ContactPage() {
       ...prev,
       [name]: value
     }));
+    setPrepared(false);
+    setFormError('');
+    setCopyStatus('');
   };
 
   return (
@@ -84,11 +129,11 @@ export default function ContactPage() {
                       </div>
                       <div className="flex gap-x-4">
                         <PhoneIcon className="h-6 w-6 flex-none text-gray-400" aria-hidden="true" />
-                        <p>{location.phone}</p>
+                        <a className="underline" href={`tel:${location.phone}`}>{location.phone}</a>
                       </div>
                       <div className="flex gap-x-4">
                         <EnvelopeIcon className="h-6 w-6 flex-none text-gray-400" aria-hidden="true" />
-                        <p>{location.email}</p>
+                        <a className="underline" href={`mailto:${location.email}`}>{location.email}</a>
                       </div>
                       <div className="flex gap-x-4">
                         <ClockIcon className="h-6 w-6 flex-none text-gray-400" aria-hidden="true" />
@@ -108,6 +153,9 @@ export default function ContactPage() {
           {/* Contact Form */}
           <form onSubmit={handleSubmit} className="px-6 pb-24 pt-20 sm:pb-32 lg:px-8 lg:py-48">
             <div className="mx-auto max-w-xl lg:mr-0 lg:max-w-lg">
+              <p className="mb-8 text-sm leading-6 text-gray-300">
+                Prepare an enquiry to open in your email app or copy it. This form does not send messages automatically.
+              </p>
               <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <label htmlFor="name" className="block text-sm font-semibold leading-6 text-white">
@@ -121,6 +169,8 @@ export default function ContactPage() {
                       autoComplete="name"
                       value={formData.name}
                       onChange={handleChange}
+                      aria-invalid={Boolean(formError && !formData.name.trim())}
+                      aria-describedby={formError && !formData.name.trim() ? 'enquiry-error' : undefined}
                       className="block w-full rounded-md border-0 bg-white/5 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-blue-500 sm:text-sm sm:leading-6"
                       required
                     />
@@ -171,12 +221,7 @@ export default function ContactPage() {
                       onChange={handleChange}
                       className="block w-full rounded-md border-0 bg-white/5 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-blue-500 sm:text-sm sm:leading-6"
                     >
-                      <option value="residential">Residential Construction</option>
-                      <option value="commercial">Commercial Project</option>
-                      <option value="renovation">Renovation</option>
-                      <option value="stoneCrushing">Stone Crushing Project</option>
-                      <option value="aggregateSupply">Aggregate Supply</option>
-                      <option value="other">Other</option>
+                      {projectTypes.map((type) => <option key={type.value} value={type.value}>{type.label}</option>)}
                     </select>
                   </div>
                 </div>
@@ -191,20 +236,37 @@ export default function ContactPage() {
                       rows={4}
                       value={formData.message}
                       onChange={handleChange}
+                      aria-invalid={Boolean(formError && !formData.message.trim())}
+                      aria-describedby={formError && !formData.message.trim() ? 'enquiry-error' : undefined}
                       className="block w-full rounded-md border-0 bg-white/5 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-blue-500 sm:text-sm sm:leading-6"
                       required
                     />
                   </div>
                 </div>
               </div>
-              <div className="mt-8 flex justify-center">
+              {formError && <p id="enquiry-error" role="alert" className="mt-6 text-sm font-semibold text-amber-200">{formError}</p>}
+              <div className="mt-8">
                 <button
                   type="submit"
-                  className="rounded-md bg-blue-600 px-3.5 py-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                  className="min-h-11 bg-[var(--color-gold)] px-5 py-3 text-center text-sm font-bold text-[var(--color-charcoal)] hover:bg-[#f3bb52]"
                 >
-                  Send message
+                  Prepare enquiry
                 </button>
               </div>
+              {prepared && (
+                <div className="mt-8 space-y-4 border-t border-white/20 pt-6">
+                  <p className="text-sm leading-6 text-gray-300">
+                    Your enquiry is ready, but has not been sent. Open your email app and send it there, or copy the text below.
+                  </p>
+                  <label htmlFor="prepared-enquiry" className="block text-sm font-semibold text-white">Prepared enquiry</label>
+                  <textarea id="prepared-enquiry" readOnly rows={8} value={enquiry} className="block w-full rounded-md bg-white/10 p-3 text-sm leading-6 text-white ring-1 ring-inset ring-white/20" />
+                  <div className="flex flex-wrap gap-3">
+                    <a href={draftHref} className="inline-flex min-h-11 items-center bg-[var(--color-gold)] px-5 py-3 text-sm font-bold text-[var(--color-charcoal)]">Open email draft</a>
+                    <button type="button" onClick={handleCopy} className="min-h-11 border border-white/60 px-5 py-3 text-sm font-bold text-white">Copy enquiry</button>
+                  </div>
+                  <p role="status" className="text-sm text-gray-300">{copyStatus}</p>
+                </div>
+              )}
             </div>
           </form>
         </div>

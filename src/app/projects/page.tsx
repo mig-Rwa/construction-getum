@@ -1,51 +1,7 @@
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import Image from 'next/image';
-
-const projects = [
-  {
-    name: 'Nyagatare Quarry Development',
-    description: 'State-of-the-art quarry operation featuring advanced extraction techniques and environmental protection measures. This project demonstrates our commitment to sustainable resource management.',
-    category: 'Quarry Operations',
-    image: '/images/quarry-illustration.jpg',
-    imageAlt: 'Illustrative aerial view of a quarry',
-    imageCredit: { name: 'Volker Braun', href: 'https://www.pexels.com/photo/aerial-view-of-quarry-with-heavy-machinery-33122147/' },
-    details: [
-      'Modern extraction equipment',
-      'Environmental monitoring systems',
-      'Dust suppression technology',
-      'Site rehabilitation planning'
-    ]
-  },
-  {
-    name: 'Aggregate Processing Plant',
-    description: 'Advanced crushing and screening facility capable of producing multiple aggregate grades. Features automated quality control and efficient material handling systems.',
-    category: 'Processing Facility',
-    image: '/images/processing-illustration.jpg',
-    imageAlt: 'Illustrative photograph of quarry conveyors and stockpiles',
-    imageCredit: { name: 'Bảo Minh', href: 'https://www.pexels.com/photo/industrial-conveyor-system-in-a-gravel-quarry-31096912/' },
-    details: [
-      'Multi-stage crushing system',
-      'Automated screening',
-      'Quality control lab',
-      'Material stockpile management'
-    ]
-  },
-  {
-    name: 'Road Base Supply Project',
-    description: 'Large-scale production and supply of high-quality road base materials for major infrastructure projects, showcasing our capability to meet demanding specifications.',
-    category: 'Material Supply',
-    image: '/images/road-material-illustration.jpg',
-    imageAlt: 'Illustrative aerial view of a truck on gravel stockpiles',
-    imageCredit: { name: 'Cầu Đường Việt Nam', href: 'https://www.pexels.com/photo/aerial-view-of-construction-site-with-gravel-piles-33311806/' },
-    details: [
-      'Strict quality control',
-      'High-volume production',
-      'On-time delivery',
-      'Material certification'
-    ]
-  }
-];
+import { projects } from '../../data/projects';
 
 export default function ProjectsPage() {
   return (
@@ -62,7 +18,7 @@ export default function ProjectsPage() {
           <div className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
             <div className="grid grid-cols-1 gap-x-8 gap-y-16 lg:grid-cols-3">
               {projects.map((project) => (
-                <article key={project.name} className="flex flex-col items-start">
+                <article id={project.id} key={project.id} className="flex flex-col items-start">
                   <figure className="w-full">
                     <Image
                       src={project.image}

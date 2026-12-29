@@ -1,23 +1,26 @@
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import ProductSelector from '../components/ProductSelector';
+import ScrollReveal from '../components/ScrollReveal';
 import Image from 'next/image';
-import { TruckIcon, BeakerIcon, BuildingOfficeIcon } from '@heroicons/react/24/outline';
+import { projects } from '../data/projects';
 
-const services = [
+const process = [
   {
-    name: 'Material Extraction',
+    name: 'Extraction',
     description: 'Expert quarry extraction of raw stone and mineral resources using environmentally responsible practices.',
-    icon: TruckIcon,
   },
   {
-    name: 'Processing & Production',
+    name: 'Crushing',
     description: 'Advanced crushing and processing to create various grades of aggregates for specific construction needs.',
-    icon: BuildingOfficeIcon,
+  },
+  {
+    name: 'Screening',
+    description: 'Screening and classification sort processed material into size grades for construction use.',
   },
   {
     name: 'Quality Control',
     description: 'Rigorous testing and quality assurance to meet industry specifications for strength and durability.',
-    icon: BeakerIcon,
   },
 ];
 
@@ -27,6 +30,7 @@ const products = [
     description: 'Heavy-duty crushed stone for highway and road project foundations',
     category: 'Road Construction',
     image: '/images/field.jpg',
+    imageAlt: 'Illustrative aerial photograph of a quarry',
   },
   {
     name: 'Construction Aggregates',
@@ -37,16 +41,25 @@ const products = [
     imageCredit: { name: 'Magda Ehlers', href: 'https://www.pexels.com/photo/abundance-of-gravel-9891089/' },
   },
   {
+    name: 'Bridge Construction Materials',
+    description: 'Specialized aggregates and materials engineered for bridge construction projects.',
+    category: 'Infrastructure',
+    image: '/images/quarry-construction.jpg',
+    imageAlt: 'Illustrative photograph of construction machinery',
+  },
+  {
     name: 'Concrete Sand',
     description: 'Fine-grade sand for bricks, blocks, and precast products',
     category: 'Construction Materials',
     image: '/images/quarry-construction.jpg',
+    imageAlt: 'Illustrative photograph of construction machinery',
   },
 ];
 
 export default function Home() {
   return (
     <main className="min-h-screen">
+      <ScrollReveal />
       <Navbar />
       <div className="hero-motion quarry-hero">
         <Image
@@ -81,43 +94,80 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="bg-white py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl lg:text-center">
-            <h2 className="text-base font-semibold leading-7 text-blue-600">Our Services</h2>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-              Advanced Extraction and Processing
+      <section aria-labelledby="company-introduction" className="bg-[var(--color-concrete)] py-20 sm:py-28 lg:py-36">
+        <div className="mx-auto grid max-w-[var(--layout-width)] gap-10 px-[var(--layout-gutter)] lg:grid-cols-12 lg:gap-16">
+          <div data-scroll-reveal className="lg:col-span-6">
+            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-slate)]">
+              <span aria-hidden="true" className="h-px w-10 bg-[var(--color-gold)]" />
+              About GETUM Supply
             </p>
-            <p className="mt-6 text-lg leading-8 text-gray-600">
-              From quarry extraction to final processing, we maintain the highest standards of quality control to deliver materials that meet industry specifications.
-            </p>
+            <h2 id="company-introduction" className="mt-6 max-w-xl text-4xl font-bold leading-[1.1] tracking-[-0.045em] text-[var(--color-charcoal)] sm:text-5xl lg:text-6xl">
+              Quality materials for Rwanda&apos;s foundations.
+            </h2>
           </div>
-          <div className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
-            <dl className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-16 lg:max-w-none lg:grid-cols-3">
-              {services.map((service) => (
-                <div key={service.name} className="service-motion flex flex-col">
-                  <dt className="flex items-center gap-x-3 text-base font-semibold leading-7 text-gray-900">
-                    <service.icon className="h-5 w-5 flex-none text-blue-600" aria-hidden="true" />
-                    {service.name}
-                  </dt>
-                  <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-gray-600">
-                    <p className="flex-auto">{service.description}</p>
-                    <p className="mt-6">
-                      <a href="/services" className="text-sm font-semibold leading-6 text-blue-600">
-                        Learn more <span aria-hidden="true">→</span>
-                      </a>
-                    </p>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+          <div data-scroll-reveal className="max-w-xl border-t border-[var(--color-slate)]/30 pt-8 lg:col-span-5 lg:col-start-8 lg:self-end">
+            <p className="text-lg leading-8 text-[var(--color-slate)]">
+              We support Rwanda&apos;s infrastructure development with reliable material supply, sustainable quarrying and advanced processing techniques.
+            </p>
+            <a href="/about" className="group mt-8 inline-flex min-h-11 items-center gap-4 text-sm font-bold text-[var(--color-charcoal)]">
+              Learn about GETUM Supply
+              <span aria-hidden="true" className="text-xl motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1">→</span>
+            </a>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section aria-labelledby="process-heading" className="bg-[var(--color-charcoal)] py-20 text-[var(--color-off-white)] sm:py-28 lg:py-36">
+        <div className="mx-auto max-w-[var(--layout-width)] px-[var(--layout-gutter)]">
+          <div data-scroll-reveal className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
+            <div className="lg:col-span-6">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-gold)]">Our process</p>
+              <h2 id="process-heading" className="mt-6 max-w-2xl text-4xl font-bold leading-[1.1] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
+                Advanced extraction and processing.
+              </h2>
+            </div>
+            <p className="max-w-xl text-lg leading-8 text-[var(--color-concrete)] lg:col-span-5 lg:col-start-8">
+              From quarry extraction to final processing, we maintain quality control to deliver materials that meet industry specifications.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-16">
+            <figure data-scroll-reveal className="lg:col-span-7">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[var(--color-slate)]">
+                <Image
+                  src="/images/processing-illustration.jpg"
+                  alt="Illustrative photograph of quarry conveyors and stockpiles"
+                  fill
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-3 text-xs leading-5 text-[var(--color-concrete)]">
+                Illustrative photo: <a className="underline" href="https://www.pexels.com/photo/industrial-conveyor-system-in-a-gravel-quarry-31096912/">Bảo Minh / Pexels</a>
+              </figcaption>
+            </figure>
+            <div className="lg:col-span-5">
+              <ol className="border-t border-white/25">
+                {process.map((step, index) => (
+                  <li data-scroll-reveal key={step.name} className="grid grid-cols-[2rem_1fr] gap-4 border-b border-white/25 py-6">
+                    <span aria-hidden="true" className="pt-1 text-xs font-bold text-[var(--color-gold)]">{String(index + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h3 className="text-lg font-bold">{step.name}</h3>
+                      <p className="mt-2 text-sm leading-6 text-[var(--color-concrete)]">{step.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <a href="/services" className="mt-8 inline-flex min-h-11 items-center gap-3 text-sm font-bold text-white">
+                Explore our services <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div className="bg-gray-50 py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl lg:text-center">
+          <div data-scroll-reveal className="mx-auto max-w-2xl lg:text-center">
             <h2 className="text-base font-semibold leading-7 text-blue-600">Our Products</h2>
             <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
               Quality Materials for Every Project
@@ -126,56 +176,85 @@ export default function Home() {
               We offer a comprehensive range of construction materials, from road base to fine aggregates, all produced to meet strict quality standards.
             </p>
           </div>
-          <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
-            {products.map((product) => (
-              <article key={product.name} className="product-motion flex flex-col items-start">
-                <div className="product-motion-image relative w-full overflow-hidden rounded-2xl">
-                  <Image
-                    src={product.image}
-                    alt={product.imageAlt ?? product.name}
-                    width={800}
-                    height={600}
-                    sizes="(min-width: 1024px) 33vw, 100vw"
-                    className="aspect-[16/9] w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]"
-                  />
-                  <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
-                </div>
-                {product.imageCredit && (
-                  <p className="mt-2 text-xs leading-5 text-gray-600">
-                    Illustrative photo: <a className="underline" href={product.imageCredit.href}>{product.imageCredit.name} / Pexels</a>
-                  </p>
-                )}
-                <div className="max-w-xl">
-                  <div className="mt-8 flex items-center gap-x-4 text-xs">
-                    <time dateTime="2024" className="text-gray-500">
-                      {product.category}
-                    </time>
+          <ProductSelector products={products} />
+        </div>
+      </div>
+
+      <section aria-labelledby="featured-projects" className="bg-[var(--color-concrete)] py-20 sm:py-28 lg:py-36">
+        <div className="mx-auto max-w-[var(--layout-width)] px-[var(--layout-gutter)]">
+          <div data-scroll-reveal className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-slate)]">Our projects</p>
+              <h2 id="featured-projects" className="mt-6 max-w-2xl text-4xl font-bold leading-[1.1] tracking-[-0.045em] text-[var(--color-charcoal)] sm:text-5xl">
+                From quarry to infrastructure.
+              </h2>
+            </div>
+            <a href="/projects" className="inline-flex min-h-11 items-center gap-3 text-sm font-bold text-[var(--color-charcoal)]">
+              View all projects <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div className="mt-12 grid gap-12 md:grid-cols-2 lg:gap-16">
+            {projects.map((project, index) => (
+              <article data-scroll-reveal key={project.id} className={index === 2 ? 'md:col-span-2' : ''}>
+                <figure>
+                  <div className={`relative overflow-hidden bg-[var(--color-slate)] ${index === 2 ? 'aspect-[16/9] md:aspect-[2/1]' : 'aspect-[4/3]'}`}>
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt}
+                      fill
+                      sizes={index === 2 ? '100vw' : '(min-width: 768px) 50vw, 100vw'}
+                      className="object-cover"
+                    />
                   </div>
-                  <div className="group relative">
-                    <h3 className="mt-3 text-lg font-semibold leading-6 text-gray-900 group-hover:text-gray-600">
-                      <a href="/products">
-                        <span className="absolute inset-0" />
-                        {product.name}
-                      </a>
-                    </h3>
-                    <p className="mt-5 line-clamp-3 text-sm leading-6 text-gray-600">{product.description}</p>
-                  </div>
+                  <figcaption className="mt-3 text-xs leading-5 text-[var(--color-slate)]">
+                    Illustrative photo, not this project: <a className="underline" href={project.imageCredit.href}>{project.imageCredit.name} / Pexels</a>
+                  </figcaption>
+                </figure>
+                <div className="mt-6 max-w-3xl">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#805300]">{project.category}</p>
+                  <h3 className="mt-3 text-2xl font-bold tracking-tight text-[var(--color-charcoal)] sm:text-3xl">
+                    <a href={`/projects#${project.id}`}>{project.name} <span aria-hidden="true">↗</span></a>
+                  </h3>
+                  <p className="mt-4 text-base leading-7 text-[var(--color-slate)]">{project.description}</p>
                 </div>
               </article>
             ))}
           </div>
-          <div className="mt-16 flex justify-center">
-            <a
-              href="/products"
-              className="rounded-md bg-blue-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-            >
-              View All Products
+        </div>
+      </section>
+
+      <section aria-labelledby="commitment-heading" className="bg-[var(--color-off-white)] py-20 sm:py-28 lg:py-36">
+        <div className="mx-auto max-w-[var(--layout-width)] px-[var(--layout-gutter)]">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div data-scroll-reveal className="lg:col-span-5">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-slate)]">Our commitment</p>
+              <h2 id="commitment-heading" className="mt-6 text-4xl font-bold leading-[1.1] tracking-[-0.045em] text-[var(--color-charcoal)] sm:text-5xl">
+                Quality and responsibility.
+              </h2>
+            </div>
+            <div className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
+              <div data-scroll-reveal className="border-t border-[var(--color-slate)]/30 pt-6">
+                <h3 className="text-lg font-bold text-[var(--color-charcoal)]">Quality products</h3>
+                <p className="mt-3 text-base leading-7 text-[var(--color-slate)]">Our materials undergo rigorous testing to meet industry standards for strength and durability.</p>
+              </div>
+              <div data-scroll-reveal className="border-t border-[var(--color-slate)]/30 pt-6">
+                <h3 className="text-lg font-bold text-[var(--color-charcoal)]">Environmental focus</h3>
+                <p className="mt-3 text-base leading-7 text-[var(--color-slate)]">We are committed to sustainable quarrying practices and environmental stewardship.</p>
+              </div>
+            </div>
+          </div>
+          <div data-scroll-reveal className="mt-16 flex flex-wrap items-end justify-between gap-6 border-t border-[var(--color-slate)]/30 pt-10 sm:mt-24">
+            <p className="max-w-2xl font-[family-name:var(--font-manrope)] text-3xl font-bold leading-tight tracking-[-0.04em] text-[var(--color-charcoal)] sm:text-4xl">
+              Ready to discuss your material needs?
+            </p>
+            <a href="/contact" className="inline-flex min-h-13 items-center justify-center bg-[var(--color-gold)] px-6 py-4 text-sm font-bold text-[var(--color-charcoal)] hover:bg-[#f3bb52] motion-safe:transition-colors">
+              Request a quote <span aria-hidden="true" className="ml-3">→</span>
             </a>
           </div>
         </div>
-      </div>
+      </section>
 
-      <Footer />
+      <div data-scroll-reveal><Footer /></div>
     </main>
   );
 }

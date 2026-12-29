@@ -5,13 +5,13 @@ Use this file as the design brief, implementation prompt and permanent progress 
 ## Resume point
 
 - Status: Paused
-- Current task: B03. Centralise shared products, projects, team, services and contact data in typed modules.
-- Last verified task: C01
-- Next action: Extract the existing product, project, team, service and contact records into typed shared data without changing their wording; compare all names, grades and both office records against the existing pages, then verify all affected routes and run lint and TypeScript.
-- Files in progress: src/app route pages, src/components shared content, a typed data module, GETUM_REDESIGN.md.
+- Current task: None
+- Last verified task: E16
+- Next action: Resume B03 shared-data extraction, reconciling existing project data and preserving product, service, team and contact details.
+- Files in progress: None. Local changes remain unpushed.
 - Verification pending: E13 no-JavaScript content visibility remains blocked by the existing root loading boundary.
 - Blockers: E13: with JavaScript disabled, the existing production loading boundary remains visible while page content is in a hidden streaming container; investigate before checking E13. The executable remains publicly accessible by explicit owner decision.
-- Last saved: C01 verified; B03 source records inspected, no B03 source edits yet.
+- Last saved: E16 verified and recorded; localhost preview restarted. Existing no-JavaScript streaming blocker remains unresolved.
 
 ## Instructions for the coding agent
 
@@ -83,11 +83,11 @@ The checkbox on each line records verified completion. The resume point records 
 ### C. Homepage
 
 - [x] C01 Replace the split hero with the full-width quarry treatment. Check text contrast, image crop and both actions at desktop and phone widths.
-- [ ] C02 Create a concise company introduction with an asymmetric layout and an About link. Verify spacing and reading order.
-- [ ] C03 Build a product selector for road base, construction aggregates, bridge construction materials and concrete sand. Verify all four selections with keyboard, touch and pointer input.
-- [ ] C04 Explain extraction, crushing, screening and quality control in a photo-led sequence. Verify each stage has a meaningful explanation and remains accessible without animation.
-- [ ] C05 Feature the existing quarry, processing plant and road base supply projects. Give each a distinct treatment and verify links to relevant project content.
-- [ ] C06 Add concise quality and environmental information using existing evidence. Finish with a clear quote action. Review the complete homepage for redundant sections and copy.
+- [x] C02 Create a concise company introduction with an asymmetric layout and an About link. Verify spacing and reading order.
+- [x] C03 Build a product selector for road base, construction aggregates, bridge construction materials and concrete sand. Verify all four selections with keyboard, touch and pointer input.
+- [x] C04 Explain extraction, crushing, screening and quality control in a photo-led sequence. Verify each stage has a meaningful explanation and remains accessible without animation.
+- [x] C05 Feature the existing quarry, processing plant and road base supply projects. Give each a distinct treatment and verify links to relevant project content.
+- [x] C06 Add concise quality and environmental information using existing evidence. Finish with a clear quote action. Review the complete homepage for redundant sections and copy.
 
 ### D. Interior pages
 
@@ -98,7 +98,7 @@ The checkbox on each line records verified completion. The resume point records 
 - [ ] D05 Redesign `/about` with the company story, capabilities, environmental practices and leadership portraits. Verify names, roles, photo crops and alt text.
 - [ ] D06 Redesign `/contact` with clear contact choices, office hours and a labelled enquiry form. Keep general enquiries available. Verify both office records and flag uncertain data.
 - [ ] D07 Support product preselection, optional quantity with units, project location and a message. Test all four product links, missing parameters and invalid parameters.
-- [ ] D08 Implement honest form feedback, accessible validation and an actual submission path or explicit draft/copy fallback. Verify errors, input preservation and success behaviour without sending real messages.
+- [x] D08 Implement honest form feedback, accessible validation and an actual submission path or explicit draft/copy fallback. Verify errors, input preservation and success behaviour without sending real messages.
 
 ### E. Refinement and quality checks
 
@@ -117,6 +117,7 @@ The checkbox on each line records verified completion. The resume point records 
 - [ ] E13 Polish existing homepage and navigation with restrained entrance, floating and interaction motion; verify desktop and phone layouts, keyboard access, reduced motion and content visibility without JavaScript.
 - [x] E14 Replace the site loading spinner with the GETUM logo in a slow bouncing motion; verify its accessible status, reduced-motion alternative and rendering.
 - [x] E15 Replace empty aggregate and project image panels with appropriate, rights-verified photos; provide source credits and clearly identify illustrative project imagery. Verify images and layouts on desktop and mobile.
+- [x] E16 Slow the homepage hero entrance and add bottom-up reveals while scrolling. Verify mobile and desktop, reduced motion, keyboard focus and that the motion itself never hides content without JavaScript.
 
 ## Blockers and owner decisions
 
@@ -159,3 +160,20 @@ Append verified task results and important partial checkpoints here. Preserve ea
 2026-12-28 22:45 +02 | C01 partial | src/app/page.tsx, src/app/globals.css, GETUM_REDESIGN.md | Replaced split imagery with a full-width quarry photograph, editorial typography, dark overlay and gold/outlined actions while preserving the original heading and paragraph. | Verification pending. | Check desktop and mobile layouts, contrast, links and lint.
 2026-12-28 22:55 +02 | C01 | src/app/page.tsx, src/app/globals.css, GETUM_REDESIGN.md | Full-width quarry hero preserves the original message and labels the photo illustrative. | Checked 390 and 1440 widths, image loading and crop, dark overlay and light text, both visible first-viewport actions and HTTP 200 destinations, keyboard focus, reduced motion and no horizontal overflow; npm run lint and npx tsc --noEmit passed. Restarted the stale dev server bound to localhost. | Next: B03.
 2026-12-28 22:55 +02 | B03 partial | GETUM_REDESIGN.md | Inspected the product, project, leadership, services, office and footer records; no B03 source changes yet. The homepage summaries and full catalogue use different wording, and the two offices have distinct details that must be preserved. | Compared source definitions; extraction and route verification remain pending. | Continue B03.
+2026-12-28 23:09 +02 | C02 partial | GETUM_REDESIGN.md | Owner requested pushing existing work before further visual refinements. Pushed f748f8e, including the verified hero and updated leadership portrait. B03 remains unchecked with no source edits. | Begin the independent visual C02 task. | Add and verify the introduction.
+2026-12-28 23:09 +02 | C02 partial | src/app/page.tsx, GETUM_REDESIGN.md | Added a concrete-toned asymmetric company introduction and About link using existing company messaging. | Verification pending. | Check layouts, reading order, link, focus, reduced motion and lint.
+2026-12-28 23:09 +02 | C02 | src/app/page.tsx, GETUM_REDESIGN.md | Added an asymmetric concrete-toned introduction using existing company messaging. | Checked 390 and 1440 widths, reading order and no horizontal overflow; keyboard focus and Enter reached About; reduced-motion transition was disabled; npm run lint and npx tsc --noEmit passed. | Next: C03, then B03.
+2026-12-28 23:09 +02 | C03 partial | src/app/page.tsx, src/components/ProductSelector.tsx, GETUM_REDESIGN.md | Replaced the three-card list with a four-material radio selector, catalogue link and explicitly illustrative imagery; retained the existing product text and photo credit. | Verification pending. | Check pointer, touch, keyboard, layout and code checks.
+2026-12-28 23:09 +02 | C03 | src/app/page.tsx, src/components/ProductSelector.tsx, GETUM_REDESIGN.md | Added a four-material radio selector with a live detail region, catalogue link and illustrative photo captions. | All four selections worked with pointer, emulated touch and arrow keys; images and credits loaded, focus was visible, 390/1440 layouts had no horizontal overflow, reduced motion retained usable content, and npm run lint and npx tsc --noEmit passed. A first touch-test method could not create a sandboxed page; CDP touch emulation succeeded instead. | Next: C04, then B03.
+2026-12-28 23:09 +02 | C04 partial | src/app/page.tsx, GETUM_REDESIGN.md | Added a photo-led sequence for extraction, crushing, screening and quality control using existing company content, with an illustrative-image credit. | Verification pending. | Check layouts, image, copy, service link and code checks.
+2026-12-28 23:09 +02 | C04 | src/app/page.tsx, GETUM_REDESIGN.md | Added an editorial production sequence with four explanations and a credited illustrative photo. | Verified content and image at 390 and 1440 widths with reduced motion, no overflow and an HTTP 200 service destination; npm run lint and npx tsc --noEmit passed. | Next: C05, then B03.
+2026-12-28 23:09 +02 | C05 partial | src/app/page.tsx, src/app/projects/page.tsx, src/data/projects.ts, GETUM_REDESIGN.md | Moved existing project records into shared data, added stable project fragments and a homepage showcase with distinct credited illustrative images. | Verification pending; B03 is not complete. | Check all fragments, captions, layouts and code checks.
+2026-12-28 23:09 +02 | C05 | src/app/page.tsx, src/app/projects/page.tsx, src/data/projects.ts, GETUM_REDESIGN.md | Shared existing project records and added an editorial homepage showcase with three credited illustrative images and stable project fragments. | All three links reached the matching project; images and disclaimers loaded at 390 and 1440 widths without overflow; npm run lint and npx tsc --noEmit passed. | Next: C06, then B03.
+2026-12-28 23:09 +02 | C06 partial | src/app/page.tsx, GETUM_REDESIGN.md | Added a concise quality and environmental closing section with a quote action, based on existing About-page content. | Verification pending. | Review repetition, layout, quote link and code checks.
+2026-12-28 23:09 +02 | C06 | src/app/page.tsx, GETUM_REDESIGN.md | Added a concise quality/environment closing section and quote action using existing content; reviewed homepage section copy. | 390/1440 layouts had no overflow, reduced motion disabled the transition, quote action reached Contact, and npm run lint and npx tsc --noEmit passed. Contact form still has the documented non-delivery issue. | Address D08 before treating the quote journey as complete.
+2026-12-28 23:09 +02 | D08 partial | src/app/contact/page.tsx, GETUM_REDESIGN.md | Replaced the false submission alert with an explicitly unsent email draft and copyable text; exposed phone and email links. | Verification pending; no message sent. | Test validation, draft and copy feedback with synthetic input.
+2026-12-29 08:00 +02 | D08 | src/app/contact/page.tsx, GETUM_REDESIGN.md | Replaced false success with a prepared email draft and selectable/copyable enquiry, explicit non-delivery messaging and phone/email links. | Synthetic browser checks covered required/invalid email, whitespace errors and focus, encoded draft, mocked clipboard success/failure/unavailability, preserved edits and 390/1440 layouts; lint and TypeScript passed. No message was sent. | Resume B03.
+2026-12-29 08:00 +02 | Handoff | GETUM_REDESIGN.md | The owner-requested pre-redesign push was f748f8e; subsequent C02-C06 and D08 changes remain local and unpushed. | npm run build passed with existing viewport and multiple-lockfile warnings; localhost preview restarted and homepage/contact returned HTTP 200; git diff --check passed. | Resume B03 and the unchecked redesign tasks; E13 remains blocked.
+2026-12-29 10:05 +02 | E16 partial | src/app/page.tsx, src/app/globals.css, src/components/ScrollReveal.tsx, src/components/ProductSelector.tsx, GETUM_REDESIGN.md | Lengthened the hero entrance and added one-time upward reveals to homepage content, with motion only after intersection and a reduced-motion/keyboard fallback. No content starts hidden. | Verification pending; E13 no-JavaScript streaming blocker remains. | Test desktop and phone scroll, preferences, focus and code checks.
+2026-12-29 10:05 +02 | E16 partial | GETUM_REDESIGN.md | Browser checks confirmed hero duration/delay, reveal motion across homepage sections, phone layout, reduced-motion cancellation and keyboard focus/selector behavior. With scripts disabled, the reveal target itself remained opaque and untransformed but its existing streaming ancestor was hidden, as in E13. | Lint and TypeScript passed; production build pending. | Build, restart preview and finish E16.
+2026-12-29 10:18 +02 | E16 | src/app/page.tsx, src/app/globals.css, src/components/ScrollReveal.tsx, src/components/ProductSelector.tsx, GETUM_REDESIGN.md | Slowed the hero entrance and added one-time upward homepage scroll reveals with reduced-motion and keyboard-focus cancellation. | Desktop and 390px mobile checks confirmed motion and no horizontal overflow; keyboard focus stopped animation and arrow keys changed products; reduced-motion and preference changes stopped motion. The reveal target remained visible and untransformed without JavaScript, but the separate E13 streaming ancestor remained hidden. npm run lint, npx tsc --noEmit, npm run build and git diff --check passed; build retained existing viewport and multiple-lockfile warnings. Restarted localhost preview; homepage returned HTTP 200. | Resume B03; E13 remains unchecked.
